@@ -57,6 +57,10 @@ foreach(ARCH IN LISTS CMAKE_CUDA_ARCHITECTURES)
   string(SUBSTRING "${ARCH}" 1 1 SECOND_DIGIT)
   if(num_digits EQUAL 2)
     set(DOT_SEPARATED "${FIRST_DIGIT}.${SECOND_DIGIT}")
+  elseif(num_digits EQUAL 3)
+    string(SUBSTRING "${ARCH}" 0 2 FIRST_TWO)
+    string(SUBSTRING "${ARCH}" 2 1 THIRD_DIGIT)
+    set(DOT_SEPARATED "${FIRST_TWO}.${THIRD_DIGIT}")
   else()
     # Currently, Caffe2 only support Cuda architectues up to 9.0
     message(

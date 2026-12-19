@@ -17,11 +17,11 @@ dependencies = [
     # Note that the default pypi versions is locked to CUDA 12.
     # We therefore keep the version specifier open-ended in order to support externally installed versions.
     # 2.9.1 is the highest version currently supported.
-    "torch<=2.9.1",
+    "torch>=2.9",
     "torchvision==0.*",
     "matplotlib>=3.7,<3.11",
     # Torch 2.3 require numpy 1.X
-    "numpy>=1.24,<1.27"
+    "numpy>=1.24,<2"
 ]
 
 [build-system]
